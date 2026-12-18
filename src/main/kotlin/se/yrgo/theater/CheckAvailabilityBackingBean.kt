@@ -1,4 +1,3 @@
-
 package se.yrgo.theater
 
 class CheckAvailabilityBackingBean {
