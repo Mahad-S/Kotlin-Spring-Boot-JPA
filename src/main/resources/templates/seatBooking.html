@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Teaterbokning</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Teaterbokning</h1>
+
+<form th:action="@{/checkAvailability}" th:object="${bean}" method="post">
+
+    <label>Välj rad:</label>
+    <select th:field="*{selectedSeatRow}">
+        <option th:each="row : ${bean.seatRows}"
+                th:value="${row}"
+                th:text="${row}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Välj plats:</label>
+    <select th:field="*{selectedSeatNum}">
+        <option th:each="num : ${bean.seatNums}"
+                th:value="${num}"
+                th:text="${num}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Kontrollera plats</button>
+
+</form>
+
+<p th:text="${bean.result}"></p>
+
+</body>
+</html>
